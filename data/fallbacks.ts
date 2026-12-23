@@ -26,7 +26,7 @@ export const fallbackProjects: ProjectDb[] = [
         id: 1,
         name: "resumeWebsite",
         description:
-            "Earlier personal site. The predecessor to this portfolio.",
+            "Online resume with PDF export. Built with Vue, SASS, .NET, and Azure.",
         repoLink: "https://github.com/thelegend107/ResumeWebsite",
         link: "https://resume.thelegend107.com",
         imageLink: "/projects/resumewebsite.webp",
