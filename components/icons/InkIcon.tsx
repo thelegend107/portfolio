@@ -64,6 +64,22 @@ export function IconClose(props: InkIconProps) {
     )
 }
 
+export function IconPause(props: InkIconProps) {
+    return (
+        <InkIcon {...props}>
+            <path d="M5.5 3.5v9M10.5 3.5v9" {...stroke} />
+        </InkIcon>
+    )
+}
+
+export function IconPlay(props: InkIconProps) {
+    return (
+        <InkIcon {...props}>
+            <path d="M5 3.4v9.2L12.4 8 5 3.4Z" {...stroke} />
+        </InkIcon>
+    )
+}
+
 export function IconSun(props: InkIconProps) {
     return (
         <InkIcon {...props}>

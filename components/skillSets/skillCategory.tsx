@@ -1,16 +1,16 @@
-import React from "react"
+import type { ReactNode } from "react"
 
-export default function ({
+export default function SkillCategory({
     name,
     children,
 }: {
     name: string
-    children?: React.ReactNode
+    children: ReactNode
 }) {
     return (
-        <section className="skill-category page-split">
+        <div className="skill-category page-split">
             <h3 className="skill-category-name">{name}</h3>
             <ul className="skill-grid">{children}</ul>
-        </section>
+        </div>
     )
 }

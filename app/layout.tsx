@@ -1,24 +1,22 @@
 import "./globals.scss"
 import { DM_Sans, Outfit } from "next/font/google"
-import { Metadata } from "next"
-import ThemeContextProvider from "@/contexts/themeContext"
+import type { Metadata, Viewport } from "next"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import generateMetadata from "@/utils/generateMetadata"
 import JsonLd from "@/components/JsonLd"
+import { themeColors, themeScript } from "@/utils/theme"
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
 const display = Outfit({
     subsets: ["latin"],
-    weight: ["400", "500", "600", "700"],
     variable: "--font-display",
     display: "swap",
 })
 
 const sans = DM_Sans({
     subsets: ["latin"],
-    weight: ["400", "500", "600", "700"],
     variable: "--font-sans",
     display: "swap",
 })
@@ -31,6 +29,8 @@ export const metadata: Metadata = generateMetadata({
     images: ["/og-image.webp"],
 })
 
+export const viewport: Viewport = { themeColor: themeColors }
+
 export default function RootLayout({
     children,
 }: {
@@ -40,27 +40,28 @@ export default function RootLayout({
         <html
             lang="en"
             className={`${display.variable} ${sans.variable} font-sans`}
+            data-scroll-behavior="smooth"
             suppressHydrationWarning
         >
             <head>
                 <JsonLd />
                 <script
                     dangerouslySetInnerHTML={{
-                        __html: `(function(){try{var t=localStorage.theme;var d=t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';if(!t)localStorage.theme=d?'dark':'light'}catch(e){}})()`,
+                        __html: themeScript,
                     }}
                 />
             </head>
-            <body id="top" className="min-h-screen">
+            <body id="top">
                 <a className="skip-link" href="#content">
                     Skip to content
                 </a>
                 <SpeedInsights />
                 <Analytics debug={false} />
-                <ThemeContextProvider>
-                    <Header />
-                    <main id="content">{children}</main>
-                    <Footer />
-                </ThemeContextProvider>
+                <Header />
+                <main id="content" tabIndex={-1}>
+                    {children}
+                </main>
+                <Footer />
             </body>
         </html>
     )

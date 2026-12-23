@@ -1,30 +1,26 @@
-import { ComponentProps, ReactNode } from "react"
+import type { ReactNode } from "react"
 
-type LinkButton = {
-    href?: string
-    className?: string
-    ariaLabel?: string
-    children?: ReactNode
-    download?: string | boolean
-}
-
-export default function ({
+export default function LinkButton({
     href,
-    className,
-    ariaLabel,
     children,
-    download,
-}: LinkButton) {
+    download = false,
+}: {
+    href: string
+    children: ReactNode
+    download?: boolean
+}) {
     return (
         <a
-            aria-label={ariaLabel || "link-button"}
-            className={["btn", className].filter(Boolean).join(" ")}
+            className="btn"
             href={href}
+            download={download}
             target={download ? undefined : "_blank"}
             rel={download ? undefined : "noopener noreferrer"}
-            download={download}
         >
             {children}
+            {download ? null : (
+                <span className="sr-only">{" (opens in a new tab)"}</span>
+            )}
         </a>
     )
 }

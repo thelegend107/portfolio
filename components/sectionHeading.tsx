@@ -6,11 +6,9 @@ export default function SectionHeading({
     lede?: string
 }) {
     return (
-        <header className="mb-5 md:mb-6">
-            <h2 className="type-title text-ink dark:text-paper">{title}</h2>
-            {lede ? (
-                <p className="section-lede mt-3 max-w-[52ch]">{lede}</p>
-            ) : null}
+        <header className="mb-6 md:mb-7">
+            <h2 className="type-title">{title}</h2>
+            {lede ? <p className="section-lede mt-2.5">{lede}</p> : null}
         </header>
     )
 }

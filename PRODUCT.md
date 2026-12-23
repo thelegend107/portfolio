@@ -26,7 +26,7 @@ Experience section expectation: AgTerra first (full LinkedIn bullets), then Rave
 
 - Employer (current): AgTerra Technologies, Sheridan, Wyoming, United States. Role: Software Developer. Dates: May 2024 – Present.
 - Employer (prior): Raven Industries, Sioux Falls, South Dakota, United States. Role: Software Developer. Dates: Oct 2020 – Sep 2023.
-- Portfolio stack: Next.js App Router, React, TypeScript, Tailwind; Supabase `portfolio` schema (`aboutMe`, `projects`, `skillSetCategories`, `skillSets`) with static fallbacks when the database is unavailable.
+- Portfolio stack: Next.js App Router, React, TypeScript, Tailwind; Supabase `portfolio` schema (`aboutMe`, `projects`) with static fallbacks when the database is unavailable. Skills render from `components/skillSets`.
 - Public contact already on the site: LinkedIn (`https://www.linkedin.com/in/mhayoub/`), email, GitHub, Salesforce Trailblazer.
 - Day-to-day product work (from local AgTerra git checkouts and agent memories, not invented claims): native Apple development in SwiftUI, MapItFastX (.NET for iOS), plus related AgTerra services (`AgTerraAPI`, `AgTerraIdentityServer`, `AgTerraLogging`, MapItFastWeb, ODKFormsKit, and related repos under `~/Developer`).
 

@@ -8,8 +8,12 @@ module.exports = {
     theme: {
         extend: {
             screens: {
-                xl: "1440px",
-                hd: "1900px",
+                sm: "40rem",
+                md: "48rem",
+                lg: "64rem",
+                xl: "90rem",
+                "2xl": "96rem",
+                hd: "118.75rem",
             },
             colors: {
                 primary: "#3E63D6",
