@@ -1,4 +1,6 @@
+import type { ReactNode } from "react"
 import ScrollToTop from "@/components/scrollToTop"
+import { IconMail } from "@/components/icons/InkIcon"
 import {
     SiGithub,
     SiLinkedin,
@@ -11,67 +13,91 @@ import {
     SiTypescript,
     SiVercel,
 } from "react-icons/si"
-import { IconMail } from "@/components/icons/InkIcon"
 
-export default function () {
+const stackLinks = [
+    { label: "Vercel", href: "https://vercel.com", Mark: SiVercel },
+    { label: "Next.js", href: "https://nextjs.org", Mark: SiNextdotjs },
+    { label: "React", href: "https://react.dev", Mark: SiReact },
+    {
+        label: "Tailwind CSS",
+        href: "https://tailwindcss.com",
+        Mark: SiTailwindcss,
+    },
+    {
+        label: "TypeScript",
+        href: "https://typescriptlang.org",
+        Mark: SiTypescript,
+    },
+]
+
+const profileLinks = [
+    {
+        label: "Moe Ayoub on LinkedIn",
+        href: "https://www.linkedin.com/in/mhayoub/",
+        Mark: SiLinkedin,
+    },
+    {
+        label: "Email Moe Ayoub",
+        href: "mailto:mma.ayoub@outlook.com",
+        Mark: IconMail,
+    },
+    {
+        label: "Source code for this site on GitHub",
+        href: "https://github.com/thelegend107/portfolio",
+        Mark: SiGithub,
+    },
+    {
+        label: "Moe Ayoub on Salesforce Trailblazer",
+        href: "https://www.salesforce.com/trailblazer/thelegend107",
+        Mark: SiSalesforce,
+    },
+]
+
+function BrandLink({
+    label,
+    href,
+    children,
+}: {
+    label: string
+    href: string
+    children: ReactNode
+}) {
+    const isExternal = href.startsWith("http")
+
     return (
-        <footer className="relative mt-8 flex flex-col border-t border-[color:var(--color-hairline)] bg-transparent text-sm text-[color:var(--color-muted)] md:mt-10">
-            <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
+        <li>
+            <a
+                href={href}
+                aria-label={label}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
+                className="ink-brand-link"
+            >
+                {children}
+            </a>
+        </li>
+    )
+}
+
+export default function Footer() {
+    return (
+        <footer className="site-footer">
+            <div className="site-footer-top">
                 <ScrollToTop />
             </div>
-            <section className="mx-auto mt-1 flex w-full max-w-7xl flex-col justify-between gap-3 px-3 pb-4 pt-5 md:flex-row md:items-end md:px-6 md:pb-4 md:pt-5">
-                <div className="flex max-w-xl flex-col gap-2">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                        <p className="text-sm text-[color:var(--color-muted)]">
-                            Built with
-                        </p>
-                        <a
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Vercel"
-                            href="https://vercel.com"
-                            className="ink-brand-link"
-                        >
-                            <SiVercel size={16} aria-hidden />
-                        </a>
-                        <a
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Next.js"
-                            href="https://nextjs.org"
-                            className="ink-brand-link"
-                        >
-                            <SiNextdotjs size={16} aria-hidden />
-                        </a>
-                        <a
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="React"
-                            href="https://react.dev"
-                            className="ink-brand-link"
-                        >
-                            <SiReact size={16} aria-hidden />
-                        </a>
-                        <a
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Tailwind CSS"
-                            href="https://tailwindcss.com"
-                            className="ink-brand-link"
-                        >
-                            <SiTailwindcss size={16} aria-hidden />
-                        </a>
-                        <a
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="TypeScript"
-                            href="https://typescriptlang.org"
-                            className="ink-brand-link"
-                        >
-                            <SiTypescript size={16} aria-hidden />
-                        </a>
+            <div className="page-frame flex flex-col gap-3 pb-5 pt-9 md:flex-row md:items-end md:justify-between md:pt-6">
+                <div>
+                    <div className="flex flex-wrap items-center gap-x-2">
+                        <p>Built with</p>
+                        <ul className="flex flex-wrap">
+                            {stackLinks.map(({ label, href, Mark }) => (
+                                <BrandLink key={href} label={label} href={href}>
+                                    <Mark size={16} aria-hidden />
+                                </BrandLink>
+                            ))}
+                        </ul>
                     </div>
-                    <p className="flex flex-wrap items-center gap-2 leading-relaxed">
+                    <p className="flex flex-wrap items-center gap-2">
                         <span className="ink-inline-mark">
                             <SiPostgresql size={16} aria-hidden />
                             Postgres
@@ -83,62 +109,25 @@ export default function () {
                         </span>
                     </p>
                 </div>
-                <div className="flex flex-col gap-2 md:items-end">
+                <div className="md:text-right">
+                    <ul className="-ml-3.5 flex flex-wrap md:-mr-3.5 md:ml-0 md:justify-end">
+                        {profileLinks.map(({ label, href, Mark }) => (
+                            <BrandLink key={href} label={label} href={href}>
+                                <Mark size={16} aria-hidden />
+                            </BrandLink>
+                        ))}
+                    </ul>
                     <a
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="Copyright Moe Ayoub"
                         href="https://www.eulatemplate.com/live.php?token=7DlkmycJf9FkjqotsXL4gYNIhu9iw5e7"
-                        className="text-sm text-[color:var(--color-faint)]"
+                        className="site-footer-license"
                     >
                         © {new Date().getFullYear()} Moe Ayoub
+                        <span className="sr-only">, license agreement</span>
                     </a>
-                    <ul className="flex items-center gap-1">
-                        <li>
-                            <a
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Moe Ayoub's LinkedIn Profile"
-                                href="https://www.linkedin.com/in/mhayoub/"
-                                className="ink-brand-link"
-                            >
-                                <SiLinkedin size={16} aria-hidden />
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                aria-label="Moe Ayoub's personal email"
-                                href="mailto:mma.ayoub@outlook.com"
-                                className="ink-brand-link"
-                            >
-                                <IconMail size={16} />
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Moe Ayoub's GitHub Project link"
-                                href="https://github.com/thelegend107/portfolio"
-                                className="ink-brand-link"
-                            >
-                                <SiGithub size={16} aria-hidden />
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Moe Ayoub's Salesforce Trailblazer profile"
-                                href="https://www.salesforce.com/trailblazer/thelegend107"
-                                className="ink-brand-link"
-                            >
-                                <SiSalesforce size={16} aria-hidden />
-                            </a>
-                        </li>
-                    </ul>
                 </div>
-            </section>
+            </div>
         </footer>
     )
 }

@@ -1,29 +1,29 @@
 import Image from "next/image"
+import Link from "next/link"
 import Navbar from "@/components/header/navbar"
+import SideBar from "@/components/header/sideBar"
 import ThemeToggle from "@/components/header/themeToggle"
-import SideBar from "./sideBar"
 
-export default function () {
+export default function Header() {
     return (
-        <header className="ink-ground border-b border-[color:var(--color-hairline)]">
-            <div className="relative mx-auto flex w-full max-w-7xl items-center justify-between px-3 py-2 md:px-6">
-                <section className="flex min-w-0 items-center">
-                    <Navbar className="hidden md:block" />
-                    <SideBar />
-                </section>
-                <a
-                    href="#top"
+        <header className="site-header">
+            <div className="page-frame relative flex h-full items-center justify-between">
+                <Navbar className="site-header-nav hidden md:block" />
+                <SideBar />
+                <Link
+                    href="/#top"
+                    prefetch={false}
                     aria-label="Moe Ayoub, back to top"
-                    className="absolute left-1/2 inline-flex -translate-x-1/2 rounded-md"
+                    className="site-logo"
                 >
                     <Image
                         alt=""
                         src="/moeAyoub_logo.png"
                         width={36}
                         height={36}
-                        priority={true}
+                        loading="eager"
                     />
-                </a>
+                </Link>
                 <ThemeToggle />
             </div>
         </header>

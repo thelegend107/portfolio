@@ -1,37 +1,38 @@
 "use client"
 
-import { useSyncExternalStore } from "react"
-import { useTheme } from "@/contexts/themeContext"
+import { useEffect, useSyncExternalStore } from "react"
 import { IconMoon, IconSun } from "@/components/icons/InkIcon"
+import {
+    followSystemTheme,
+    isDarkTheme,
+    subscribeToTheme,
+    syncThemeColor,
+    toggleTheme,
+} from "@/utils/theme"
 
-function subscribe(onStoreChange: () => void) {
-    const observer = new MutationObserver(onStoreChange)
-    observer.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ["class"],
-    })
-    return () => observer.disconnect()
-}
-
-export default function () {
-    const { toggleDarkMode } = useTheme()
-    const darkMode = useSyncExternalStore(
-        subscribe,
-        () => document.documentElement.classList.contains("dark"),
+export default function ThemeToggle() {
+    const isDark = useSyncExternalStore(
+        subscribeToTheme,
+        isDarkTheme,
         () => false
     )
+
+    useEffect(() => {
+        syncThemeColor()
+        return followSystemTheme()
+    }, [])
 
     return (
         <button
             type="button"
-            aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             className="ink-theme-toggle"
-            onClick={toggleDarkMode}
+            onClick={toggleTheme}
         >
             <span className="ink-theme-pill">
                 <span className="ink-theme-thumb">
-                    <IconSun size={13} className="dark:hidden" />
-                    <IconMoon size={13} className="hidden dark:block" />
+                    <IconSun size={14} className="dark:hidden" />
+                    <IconMoon size={14} className="hidden dark:block" />
                 </span>
             </span>
         </button>

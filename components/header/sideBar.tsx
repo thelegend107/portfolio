@@ -1,38 +1,35 @@
 "use client"
 
 import { useEffect, useId, useRef, useState } from "react"
-import Navbar from "./navbar"
+import Navbar from "@/components/header/navbar"
 import { IconClose, IconMenu } from "@/components/icons/InkIcon"
 
-const FOCUSABLE =
-    'a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])'
+const FOCUSABLE = "a[href], button:not([disabled])"
 
-export default function () {
-    const [open, setOpen] = useState(false)
+export default function SideBar() {
+    const [isOpen, setIsOpen] = useState(false)
     const openRef = useRef<HTMLButtonElement>(null)
     const closeRef = useRef<HTMLButtonElement>(null)
-    const asideRef = useRef<HTMLElement>(null)
+    const menuRef = useRef<HTMLElement>(null)
     const titleId = useId()
 
     useEffect(() => {
-        const aside = asideRef.current
-        if (aside) aside.inert = !open
-        if (!open) return
+        const menu = menuRef.current
+        const opener = openRef.current
+        if (!isOpen || !menu) return
 
         const previousOverflow = document.body.style.overflow
         document.body.style.overflow = "hidden"
-        closeRef.current?.focus()
+        closeRef.current?.focus({ preventScroll: true })
 
-        const onKey = (event: KeyboardEvent) => {
+        const close = () => setIsOpen(false)
+        const onKeyDown = (event: KeyboardEvent) => {
             if (event.key === "Escape") {
-                setOpen(false)
+                close()
                 return
             }
-            if (event.key !== "Tab" || !asideRef.current) return
-            const items = Array.from(
-                asideRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)
-            )
-            if (!items.length) return
+            if (event.key !== "Tab") return
+            const items = menu.querySelectorAll<HTMLElement>(FOCUSABLE)
             const first = items[0]
             const last = items[items.length - 1]
             if (event.shiftKey && document.activeElement === first) {
@@ -43,63 +40,56 @@ export default function () {
                 first.focus()
             }
         }
+        const desktop = window.matchMedia("(min-width: 48rem)")
 
-        window.addEventListener("keydown", onKey)
+        window.addEventListener("keydown", onKeyDown)
+        desktop.addEventListener("change", close)
         return () => {
             document.body.style.overflow = previousOverflow
-            window.removeEventListener("keydown", onKey)
-            openRef.current?.focus()
+            window.removeEventListener("keydown", onKeyDown)
+            desktop.removeEventListener("change", close)
+            opener?.focus({ preventScroll: true })
         }
-    }, [open])
+    }, [isOpen])
 
     return (
         <div className="md:hidden">
             <button
                 ref={openRef}
                 type="button"
-                className="ink-icon-btn min-h-11 min-w-11"
+                className="ink-icon-btn -ml-2.5"
                 aria-label="Open menu"
-                aria-expanded={open}
+                aria-expanded={isOpen}
                 aria-controls="site-menu"
-                onClick={() => setOpen(true)}
+                onClick={() => setIsOpen(true)}
             >
                 <IconMenu size={22} />
             </button>
             <aside
-                ref={asideRef}
+                ref={menuRef}
                 id="site-menu"
                 role="dialog"
-                aria-modal={open}
-                aria-hidden={!open}
+                aria-modal={isOpen}
                 aria-labelledby={titleId}
-                className={
-                    "ink-panel fixed inset-0 z-30 h-svh w-screen transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] " +
-                    (open
-                        ? "translate-x-0"
-                        : "pointer-events-none -translate-x-full")
-                }
+                inert={!isOpen}
+                data-open={isOpen}
+                className="site-menu"
             >
-                <div className="flex items-center justify-between border-b border-[color:var(--color-hairline)] p-3.5">
-                    <p
-                        id={titleId}
-                        className="font-display text-xl tracking-[-0.02em]"
-                    >
+                <div className="site-menu-bar">
+                    <p id={titleId} className="type-lead">
                         Moe Ayoub
                     </p>
                     <button
                         ref={closeRef}
                         type="button"
-                        className="ink-icon-btn min-h-11 min-w-11"
+                        className="ink-icon-btn -mr-2.5"
                         aria-label="Close menu"
-                        onClick={() => setOpen(false)}
+                        onClick={() => setIsOpen(false)}
                     >
-                        <IconClose size={20} />
+                        <IconClose size={22} />
                     </button>
                 </div>
-                <Navbar
-                    className="p-3.5"
-                    onClick={() => setOpen(false)}
-                />
+                <Navbar onNavigate={() => setIsOpen(false)} />
             </aside>
         </div>
     )

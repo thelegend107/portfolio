@@ -10,7 +10,7 @@ interface PortfolioMeta {
 }
 
 export default function (meta: PortfolioMeta): Metadata {
-    if (!meta.title) meta.title = `${meta.creator} — Full-Stack Engineer`
+    if (!meta.title) meta.title = `${meta.creator}, Full-Stack Engineer`
 
     const imageList = meta.images.map((src) => ({
         url: absoluteUrl(src),

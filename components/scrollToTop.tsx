@@ -1,21 +1,15 @@
-"use client"
-
+import Link from "next/link"
 import { IconArrowUp } from "@/components/icons/InkIcon"
 
-export default function () {
+export default function ScrollToTop() {
     return (
-        <button
-            type="button"
-            aria-label="Scroll to top"
-            onClick={() => {
-                const reduce = window.matchMedia(
-                    "(prefers-reduced-motion: reduce)"
-                ).matches
-                scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })
-            }}
+        <Link
+            href="/#top"
+            prefetch={false}
+            aria-label="Back to top"
             className="ink-scroll-top"
         >
             <IconArrowUp size={18} />
-        </button>
+        </Link>
     )
 }

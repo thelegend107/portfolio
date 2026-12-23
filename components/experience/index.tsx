@@ -35,23 +35,18 @@ export default function Experience() {
                     key={role.company}
                     className="experience-role ink-surface page-split"
                 >
-                    <header className="space-y-1.5">
-                        <h3 className="font-display text-[clamp(1.45rem,0.5vw+1.1rem,1.8rem)] font-bold leading-[1.15] tracking-[-0.03em] text-ink dark:text-paper">
-                            {role.company}
-                        </h3>
-                        <p className="font-medium text-[color:var(--color-body)]">
-                            {role.title}
-                        </p>
-                        <p className="experience-meta mt-2 text-sm leading-snug">
-                            <span className="block">{role.dates}</span>
-                            <span className="block">{role.location}</span>
+                    <header className="experience-header">
+                        <h3 className="type-subtitle">{role.company}</h3>
+                        <p className="mt-1 font-medium">{role.title}</p>
+                        <p className="meta mt-1.5">
+                            {role.dates}
+                            <br />
+                            {role.location}
                         </p>
                     </header>
-                    <ul className="type-body space-y-4 text-[color:var(--color-body)]">
+                    <ul className="experience-bullets type-body">
                         {role.bullets.map((text) => (
-                            <li key={text} className="experience-bullet relative pl-4">
-                                {text}
-                            </li>
+                            <li key={text}>{text}</li>
                         ))}
                     </ul>
                 </article>

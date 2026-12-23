@@ -3,7 +3,7 @@ import type ProjectDb from "@/types/project"
 import { fallbackProjects } from "@/data/fallbacks"
 import Project from "@/components/projects/project"
 
-export default async function () {
+export default async function Projects() {
     let projects: ProjectDb[] = fallbackProjects
     try {
         const supabase = await createClient()

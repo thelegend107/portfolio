@@ -2,11 +2,11 @@ import { createClient } from "@/utils/supabase/server"
 import { IconDownload, IconExternal } from "@/components/icons/InkIcon"
 import gravatarProfilePic from "@/utils/gravatarProfilePic"
 import Image from "next/image"
-import LinkButton from "../linkButton"
+import LinkButton from "@/components/linkButton"
 import type AboutMeDb from "@/types/aboutMe"
 import { fallbackAboutMe } from "@/data/fallbacks"
 
-export default async function () {
+export default async function AboutMe() {
     let aboutMeData: AboutMeDb[] = fallbackAboutMe
     try {
         const supabase = await createClient()
@@ -30,29 +30,15 @@ export default async function () {
                 alt="Portrait of Moe Ayoub"
             />
             <div className="about-copy">
-                {aboutMeData.map((a) => (
-                    <p
-                        key={a.id}
-                        className="leading-relaxed text-[color:var(--color-body)]"
-                    >
-                        {a.description}
-                    </p>
+                {aboutMeData.map((paragraph) => (
+                    <p key={paragraph.id}>{paragraph.description}</p>
                 ))}
-                <div className="mt-1 flex w-full flex-col gap-3 sm:flex-row">
-                    <LinkButton
-                        href="/moe.ayoub_resume.pdf"
-                        className="w-full sm:w-auto"
-                        ariaLabel="View resume PDF"
-                    >
+                <div className="btn-row">
+                    <LinkButton href="/moe.ayoub_resume.pdf">
                         <IconExternal size={16} />
                         View resume
                     </LinkButton>
-                    <LinkButton
-                        ariaLabel="Download resume PDF"
-                        href="/moe.ayoub_resume.pdf"
-                        className="w-full sm:w-auto"
-                        download={true}
-                    >
+                    <LinkButton href="/moe.ayoub_resume.pdf" download>
                         <IconDownload size={16} />
                         Download resume
                     </LinkButton>
