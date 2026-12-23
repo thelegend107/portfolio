@@ -7,7 +7,18 @@ function hostLabel(link: string) {
     return link.replace(/^https?:\/\//, "").replace(/\/$/, "")
 }
 
-export default function Project({ project }: { project: ProjectDb }) {
+const wideSizes =
+    "(min-width: 80rem) 690px, (min-width: 64rem) 56vw, calc(100vw - 3.75rem)"
+const halfSizes =
+    "(min-width: 80rem) 580px, (min-width: 48rem) 47vw, calc(100vw - 3.75rem)"
+
+export default function Project({
+    project,
+    isWide,
+}: {
+    project: ProjectDb
+    isWide: boolean
+}) {
     const created = new Date(project.createdDate)
     const dateLabel = Number.isNaN(created.getTime())
         ? ""
@@ -16,17 +27,34 @@ export default function Project({ project }: { project: ProjectDb }) {
               month: "short",
           })
 
+    const screenshot = (
+        <Image
+            src={project.imageLink || "/og-image.webp"}
+            alt={`Screenshot of ${project.name}`}
+            fill
+            sizes={isWide ? wideSizes : halfSizes}
+            className="project-shot-image"
+        />
+    )
+
     return (
-        <article className="project-piece ink-surface">
-            <div className="project-shot">
-                <Image
-                    src={project.imageLink || "/og-image.webp"}
-                    alt={`Screenshot of ${project.name}`}
-                    fill
-                    sizes="(min-width: 64rem) 320px, (min-width: 48rem) 272px, calc(100vw - 3.5rem)"
-                    className="project-shot-image"
-                />
-            </div>
+        <article
+            className={`project-piece ink-surface${isWide ? " project-piece-wide" : ""}`}
+        >
+            {project.link ? (
+                <a
+                    className="project-shot"
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={-1}
+                >
+                    {screenshot}
+                    <span className="sr-only">{" (opens in a new tab)"}</span>
+                </a>
+            ) : (
+                <div className="project-shot">{screenshot}</div>
+            )}
             <div className="project-copy">
                 <div>
                     <h3 className="type-subtitle">{project.name}</h3>

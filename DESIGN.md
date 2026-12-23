@@ -70,11 +70,6 @@ typography:
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.45
-  caption:
-    fontFamily: "DM Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 400
-    lineHeight: 1.2
   nav:
     fontFamily: "Outfit, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
@@ -129,10 +124,10 @@ Three hues. Onyx is the field. Royal blue does the work. Neon purple is the inte
 - **Onyx** (`#0C0C0E`): Primary text and dark ground.
 
 ### Royal
-- **Royal blue** (`#3E63D6`): the CTA and hovered buttons. Text, focus ring, and nav rule use `--color-depth`: **Royal Deep** (`#2E4CB0`) on light, **Royal Lift** (`#8EA4FF`) on dark, so they clear 4.5:1 on the ground.
+- **Royal blue** (`#3E63D6`): the CTA. Text, focus ring, nav rule, and hovered buttons, footer labels, and project shots use `--color-depth`: **Royal Deep** (`#2E4CB0`) on light, **Royal Lift** (`#8EA4FF`) on dark, so they clear 4.5:1 on the ground.
 
 ### Neon
-- **Neon purple** (`#A100E8` light, `#E46BFF` dark): “Full-Stack Engineer”, icon and secondary hover, the hero cue, and the ground bloom. It is the color that should feel out of place.
+- **Neon purple** (`#A100E8` light, `#E46BFF` dark): “Full-Stack Engineer”, icon-only hover, the hero cue, and the ground bloom. It is the color that should feel out of place.
 
 ### Neutral
 - **Paper** (`#F4F5F7`): Light ground, lifted from onyx rather than a fourth hue.
@@ -164,7 +159,7 @@ Three hues. Onyx is the field. Royal blue does the work. Neon purple is the inte
 - **Subtitle** (600, 1.35–1.6rem, 1.2): Company, project, and menu items.
 - **Lead** (500, 1.2–1.5rem): Job titles.
 - **Body** (400, 1.0625rem, 1.65, max 60ch): Experience bullets and about copy.
-- **Action / Meta / Caption / Nav** (0.9375 / 0.875 / 0.8125 / 0.75rem): CTAs, dates and buttons, skill labels, header links.
+- **Action / Meta / Nav** (0.9375 / 0.875 / 0.75rem): CTAs, dates and buttons, header links.
 
 ### Named Rules
 **No Eyebrows.** Never place an uppercase wide-tracking kicker above a heading.
@@ -189,10 +184,16 @@ Controls and project shots use 0.5rem, surfaces 1.25rem. The theme toggle is the
 ## Components
 
 ### Iconography
-UI chrome uses one authored stroke set (`components/icons/InkIcon.tsx`): 16×16 viewBox, 1.6 stroke, round caps/joins, `currentColor`. Actions: arrow, menu, close, sun/moon, external, download, mail, pause, play. Brand and tech marks in Skills and the footer are Simple Icons rendered inline (`components/skillSets/skillMarks.ts`), never fetched from a CDN. No mixed icon packs for chrome; no emoji/unicode glyphs.
+UI chrome uses one authored stroke set (`components/icons/InkIcon.tsx`): 16×16 viewBox, 1.6 stroke, round caps/joins, `currentColor`. Actions: arrow, menu, close, sun/moon, external, mail, pause, play. Brand and tech marks in Skills and the footer are Simple Icons rendered inline (`components/skillSets/skillMarks.ts`), never fetched from a CDN. No mixed icon packs for chrome; no emoji/unicode glyphs.
 
 ### Primary CTA (`InkCta`)
 Solid royal blue `#3E63D6`, Outfit medium, drawn SVG arrow (no unicode). Pointer tracks a soft radial highlight.
+
+### Contact actions (`ContactActions`)
+“Email me” plus “Resume”, the same pair and labels in the hero and in About, so the page opens and closes on one ask. The resume opens in a new tab; there is no separate download button.
+
+### Secondary buttons
+`.ink-cta-secondary` and `.btn` share one outline and one hover: royal text and border over a faint tint, never a fill. Only the primary CTA is filled.
 
 ### Hero atmosphere
 - Poster image paints first. The film loads only once the stage is visible, crossfades in over it, and pauses offscreen.
@@ -214,6 +215,15 @@ Sticky frosted ground, centred logo, uppercase Outfit nav with a rule under the 
 
 ### Experience rows
 One surface per employer, two-column meta/body on desktop with the meta sticky; AgTerra first, then Raven — headings carry the employers, no Current/Prior labels.
+
+### Selected work
+The first project leads at full width, the rest pair up below it, and an odd one out at the end goes full width again, so any count fills the grid. Shots are 2:1 to match the source screenshots. A shot links to the live site for pointer users but stays out of the tab order, because the hostname button beside it is the same link.
+
+### Skills
+One hairline row per category: name on the left, a plain icon and label list on the right, on the same column as the Experience bullets. No boxes or tiles.
+
+### Footer
+Contact links carry visible labels. Only the “Built with” marks are icon-only.
 
 ## Do's and Don'ts
 

@@ -114,14 +114,6 @@ export function IconExternal(props: InkIconProps) {
     )
 }
 
-export function IconDownload(props: InkIconProps) {
-    return (
-        <InkIcon {...props}>
-            <path d="M8 2.5v7M5 7l3 3 3-3M3 12.5h10" {...stroke} />
-        </InkIcon>
-    )
-}
-
 export function IconMail(props: InkIconProps) {
     return (
         <InkIcon {...props}>

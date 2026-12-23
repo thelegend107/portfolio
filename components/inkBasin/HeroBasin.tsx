@@ -1,6 +1,5 @@
+import ContactActions from "@/components/contactActions"
 import HeroFilm from "@/components/inkBasin/HeroFilm"
-import InkCta from "@/components/inkBasin/InkCta"
-import { IconExternal } from "@/components/icons/InkIcon"
 
 export default function HeroBasin() {
     return (
@@ -25,23 +24,7 @@ export default function HeroBasin() {
                                 Prior systems integrator at Raven Industries.
                             </p>
                         </div>
-                        <div className="hero-actions hero-rise hero-rise-4">
-                            <InkCta href="mailto:mma.ayoub@outlook.com">
-                                Email me
-                            </InkCta>
-                            <a
-                                href="/moe.ayoub_resume.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="ink-cta-secondary"
-                            >
-                                Resume
-                                <IconExternal size={14} />
-                                <span className="sr-only">
-                                    {" (opens in a new tab)"}
-                                </span>
-                            </a>
-                        </div>
+                        <ContactActions className="hero-actions hero-rise hero-rise-4" />
                     </div>
                 </div>
             </HeroFilm>
