@@ -16,7 +16,7 @@ Personal portfolio site that leads with Moe’s current AgTerra work, includes s
 
 ## Positioning
 
-**Full-Stack Engineer** whose **current AgTerra work leads**, with **Raven kept visible and material**—not a short footnote. Raven’s ERP, Salesforce, Azure, Boomi, and sync work is owner-confirmed as crucial to landing and succeeding in the current AgTerra job; the site should make that continuity readable (systems integration → full-stack product delivery in the AgTerra suite, including MapItFast / WhereAbout–related surfaces). Distinct from a generic “tool logo wall” full-stack presentation.
+**Full-Stack Engineer** whose **current AgTerra work leads**, with **Raven kept visible and material**—not a short footnote. Raven’s ERP, Salesforce, Azure, Boomi, and sync work is owner-confirmed as crucial to landing and succeeding in the current AgTerra job; the site should make that continuity readable (systems integration → full-stack product delivery in the AgTerra suite, including MapItFast). Distinct from a generic “tool logo wall” full-stack presentation.
 
 Confirmed public title string: **Full-Stack Engineer**.
 
@@ -28,7 +28,7 @@ Experience section expectation: AgTerra first (full LinkedIn bullets), then Rave
 - Employer (prior): Raven Industries, Sioux Falls, South Dakota, United States. Role: Software Developer. Dates: Oct 2020 – Sep 2023.
 - Portfolio stack: Next.js App Router, React, TypeScript, Tailwind; Supabase `portfolio` schema (`aboutMe`, `projects`, `skillSetCategories`, `skillSets`) with static fallbacks when the database is unavailable.
 - Public contact already on the site: LinkedIn (`https://www.linkedin.com/in/mhayoub/`), email, GitHub, Salesforce Trailblazer.
-- Day-to-day product work (from local AgTerra git checkouts and agent memories, not invented claims): WhereAbout.iOS (SwiftUI offline-first field GIS), MapItFastX (.NET for iOS), WhereAboutMaps (web/server), plus related AgTerra services (`AgTerraAPI`, `AgTerraIdentityServer`, `AgTerraLogging`, MapItFastWeb, ODKFormsKit, and related repos under `~/Developer`).
+- Day-to-day product work (from local AgTerra git checkouts and agent memories, not invented claims): native Apple development in SwiftUI, MapItFastX (.NET for iOS), plus related AgTerra services (`AgTerraAPI`, `AgTerraIdentityServer`, `AgTerraLogging`, MapItFastWeb, ODKFormsKit, and related repos under `~/Developer`).
 
 ## Capabilities and Constraints
 
@@ -38,7 +38,7 @@ Experience section expectation: AgTerra first (full LinkedIn bullets), then Rave
 - Do not deploy, change Vercel settings, rotate keys, or commit secrets.
 - Site must remain usable when Supabase is unavailable (static fallback content).
 - Resume PDF remains the original file at `public/moe.ayoub_resume.pdf`.
-- Open decisions: optional dedicated headshot beyond Gravatar. MapItFast iOS may appear in public copy (LinkedIn + resume already name it). WhereAbout product names stay off the public portfolio unless the owner adds them.
+- Open decisions: optional dedicated headshot beyond Gravatar. MapItFast iOS may appear in public copy (LinkedIn + resume already name it). Other AgTerra work is described in general terms unless the owner says otherwise.
 
 ## Brand Commitments
 
@@ -60,10 +60,10 @@ Init answers (2026-10-25): (1) Full-Stack Engineer (2) current work leads (3) pu
 
 **AgTerra Technologies — Software Developer (May 2024 – Present), Sheridan, WY**
 
-Public Experience bullets (LinkedIn base + owner-requested refresh from current AgTerra product work, 2026-11; WhereAbout brand kept off the portfolio):
+Public Experience bullets (LinkedIn base + owner-requested refresh from current AgTerra product work, 2026-11):
 
 - MapItFast iOS (.NET): interface work, crash and background stability, and form/sync reliability for field releases.
-- Offline-first field mapping app in SwiftUI: project sync, vector layersets, data-logger capture, and multi-object map editing against AgTerra services.
+- Native Apple development in Swift and SwiftUI with Xcode.
 - Self-service admin so clients manage users and permissions, using React, Tailwind CSS, and a .NET 8 API.
 - ASP.NET interfaces with SASS and jQuery; support-ticket workflows automated through a Trello integration.
 - Database logging library on .NET Standard 2.0 and SQL Server.
@@ -88,9 +88,7 @@ Public Experience bullets (LinkedIn base + owner-requested refresh from current 
 
 Repos and memories confirm ongoing engineering on AgTerra field/GIS products, including:
 
-- `~/Developer/WhereAbout.iOS` — SwiftUI offline-first geospatial collection (PRODUCT.md in that repo)
 - `~/Developer/MapItFastX` — MapItFast .NET for iOS
-- `~/Developer/WhereAboutMaps` — maps web/server stack
 - Related: `AgTerraAPI`, `AgTerraIdentityServer`, `AgTerraLogging`, `MapItFastWeb`, `MapItFast.iOS`, `ODKFormsKit`, and agent memories under `codex-workspace/memories/claude-agent-memory/`
 
 Use these to keep positioning and skills grounded in current work. Do not publish internal repo paths, device serials, customer account names, or unpublished benchmarks on the portfolio site unless the owner explicitly adds them.

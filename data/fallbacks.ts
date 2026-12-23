@@ -43,7 +43,7 @@ export const fallbackAboutMe: AboutMeDb[] = [
     {
         id: 1,
         description:
-            "Full-Stack Engineer in Sheridan, Wyoming. Currently building field and admin software at AgTerra Technologies: MapItFast on iOS, an offline field mapping app in SwiftUI, and React/.NET admin surfaces.",
+            "Full-Stack Engineer in Sheridan, Wyoming. Currently building field and admin software at AgTerra Technologies: MapItFast on iOS, native Apple development in SwiftUI, and React/.NET admin surfaces.",
         displayOrder: 1,
     },
     {

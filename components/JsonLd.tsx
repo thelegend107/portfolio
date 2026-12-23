@@ -32,7 +32,7 @@ export default function JsonLd() {
         ],
         email: "mailto:mma.ayoub@outlook.com",
         description:
-            "Full-Stack Engineer at AgTerra Technologies. Builds MapItFast on iOS, offline field mapping in SwiftUI, and React/.NET admin tools. Prior systems integration at Raven Industries.",
+            "Full-Stack Engineer at AgTerra Technologies. Works on MapItFast for iOS, native Apple development in SwiftUI, and React/.NET admin tools. Prior systems integration at Raven Industries.",
     }
 
     const website = {
