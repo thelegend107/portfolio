@@ -24,7 +24,7 @@ const sans = DM_Sans({
 export const metadata: Metadata = generateMetadata({
     creator: "Moe Ayoub",
     description:
-        "Moe Ayoub is a Full-Stack Engineer at AgTerra Technologies in Sheridan, Wyoming. MapItFast on iOS, native Apple development in SwiftUI, and React/.NET admin work, with prior ERP, Salesforce, and Azure experience at Raven Industries. Portfolio, resume, and contact.",
+        "Moe Ayoub is a Full-Stack Engineer at AgTerra Technologies in Sheridan, Wyoming. MapItFast on iOS, native SwiftUI development, and React/.NET admin work, with prior ERP, Salesforce, and Azure experience at Raven Industries. Portfolio, resume, and contact.",
     applicationName: "Moe Ayoub Portfolio",
     images: ["/og-image.webp"],
 })

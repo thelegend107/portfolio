@@ -28,7 +28,7 @@ Experience section expectation: AgTerra first (full LinkedIn bullets), then Rave
 - Employer (prior): Raven Industries, Sioux Falls, South Dakota, United States. Role: Software Developer. Dates: Oct 2020 – Sep 2023.
 - Portfolio stack: Next.js App Router, React, TypeScript, Tailwind; Supabase `portfolio` schema (`aboutMe`, `projects`) with static fallbacks when the database is unavailable. Skills render from `components/skillSets`.
 - Public contact already on the site: LinkedIn (`https://www.linkedin.com/in/mhayoub/`), email, GitHub, Salesforce Trailblazer.
-- Day-to-day product work (from local AgTerra git checkouts and agent memories, not invented claims): native Apple development in SwiftUI, MapItFastX (.NET for iOS), plus related AgTerra services (`AgTerraAPI`, `AgTerraIdentityServer`, `AgTerraLogging`, MapItFastWeb, ODKFormsKit, and related repos under `~/Developer`).
+- Day-to-day product work (from local AgTerra git checkouts and agent memories, not invented claims): native iOS development in SwiftUI, MapItFastX (.NET for iOS), plus related AgTerra services (`AgTerraAPI`, `AgTerraIdentityServer`, `AgTerraLogging`, MapItFastWeb, ODKFormsKit, and related repos under `~/Developer`).
 
 ## Capabilities and Constraints
 
@@ -63,7 +63,7 @@ Init answers (2026-10-25): (1) Full-Stack Engineer (2) current work leads (3) pu
 Public Experience bullets (LinkedIn base + owner-requested refresh from current AgTerra product work, 2026-11):
 
 - MapItFast iOS (.NET): interface work, crash and background stability, and form/sync reliability for field releases.
-- Native Apple development in Swift and SwiftUI with Xcode.
+- Native iOS development in Swift and SwiftUI with Xcode.
 - Self-service admin so clients manage users and permissions, using React, Tailwind CSS, and a .NET 8 API.
 - ASP.NET interfaces with SASS and jQuery; support-ticket workflows automated through a Trello integration.
 - Database logging library on .NET Standard 2.0 and SQL Server.
