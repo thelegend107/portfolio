@@ -4,6 +4,9 @@ const path = require("path")
 const nextConfig = {
     outputFileTracingRoot: path.join(__dirname),
     allowedDevOrigins: ["127.0.0.1", "localhost"],
+    experimental: {
+        agentUpgrade: false,
+    },
     images: {
         formats: ["image/avif", "image/webp"],
         remotePatterns: [
