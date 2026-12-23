@@ -217,7 +217,7 @@ Sticky frosted ground, centred logo, uppercase Outfit nav with a rule under the 
 One surface per employer, two-column meta/body on desktop with the meta sticky; AgTerra first, then Raven — headings carry the employers, no Current/Prior labels.
 
 ### Selected work
-The first project leads at full width, the rest pair up below it, and an odd one out at the end goes full width again, so any count fills the grid. Shots are 2:1 to match the source screenshots. A shot links to the live site for pointer users but stays out of the tab order, because the hostname button beside it is the same link.
+The first project leads at full width, the rest pair up below it, and an odd one out at the end goes full width again, so any count fills the grid. Shots are 1920×960 WebP files in `public/projects`, captured from the live sites in dark mode. A shot links to the live site for pointer users but stays out of the tab order, because the hostname button beside it is the same link.
 
 ### Skills
 One hairline row per category: name on the left, a plain icon and label list on the right, on the same column as the Experience bullets. No boxes or tiles.
