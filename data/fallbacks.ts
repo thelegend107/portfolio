@@ -1,9 +1,6 @@
 import type AboutMeDb from "@/types/aboutMe"
 import type ProjectDb from "@/types/project"
 
-const shot = (file: string) =>
-    `https://eydbdcpzzsmvggpnjhjm.supabase.co/storage/v1/object/public/portfolio/${encodeURIComponent(file)}`
-
 export const fallbackProjects: ProjectDb[] = [
     {
         id: 3,
@@ -12,7 +9,7 @@ export const fallbackProjects: ProjectDb[] = [
             "Browse and search films. Built with Nuxt, TypeScript, and Tailwind.",
         repoLink: "https://github.com/thelegend107/moviesApp",
         link: "https://moviesapp.thelegend107.com",
-        imageLink: shot("Screenshot 2024-03-05 155129.png"),
+        imageLink: "/projects/moviesapp.webp",
         createdDate: new Date("2024-12-10T10:10:00-06:00"),
     },
     {
@@ -22,7 +19,7 @@ export const fallbackProjects: ProjectDb[] = [
             "Product catalog and cart. Built with Vue, SASS, Azure, and Supabase.",
         repoLink: "https://github.com/thelegend107/fakeStore",
         link: "https://fakestore.thelegend107.com",
-        imageLink: shot("Screenshot 2024-02-02 101908.png"),
+        imageLink: "/projects/fakestore.webp",
         createdDate: new Date("2023-12-30T01:51:00-06:00"),
     },
     {
@@ -32,7 +29,7 @@ export const fallbackProjects: ProjectDb[] = [
             "Earlier personal site. The predecessor to this portfolio.",
         repoLink: "https://github.com/thelegend107/ResumeWebsite",
         link: "https://resume.thelegend107.com",
-        imageLink: shot("Screenshot 2024-03-25 191834.png"),
+        imageLink: "/projects/resumewebsite.webp",
         createdDate: new Date("2023-11-04T03:48:00-05:00"),
     },
 ]

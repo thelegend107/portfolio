@@ -1,8 +1,7 @@
 import { createClient } from "@/utils/supabase/server"
-import { IconDownload, IconExternal } from "@/components/icons/InkIcon"
+import ContactActions from "@/components/contactActions"
 import gravatarProfilePic from "@/utils/gravatarProfilePic"
 import Image from "next/image"
-import LinkButton from "@/components/linkButton"
 import type AboutMeDb from "@/types/aboutMe"
 import { fallbackAboutMe } from "@/data/fallbacks"
 
@@ -33,16 +32,7 @@ export default async function AboutMe() {
                 {aboutMeData.map((paragraph) => (
                     <p key={paragraph.id}>{paragraph.description}</p>
                 ))}
-                <div className="btn-row">
-                    <LinkButton href="/moe.ayoub_resume.pdf">
-                        <IconExternal size={16} />
-                        View resume
-                    </LinkButton>
-                    <LinkButton href="/moe.ayoub_resume.pdf" download>
-                        <IconDownload size={16} />
-                        Download resume
-                    </LinkButton>
-                </div>
+                <ContactActions className="about-actions" />
             </div>
         </div>
     )

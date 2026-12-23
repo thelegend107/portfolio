@@ -42,6 +42,7 @@ const skillMarks: Record<string, ComponentType<{ className?: string }>> = {
     React: SiReact,
     ".NET": SiDotnet,
     SwiftUI: SwiftUIMark,
+    "ASP.NET": SiDotnet,
     jQuery: SiJquery,
     Blazor: SiBlazor,
     "Tailwind CSS": SiTailwindcss,

@@ -18,9 +18,16 @@ export default async function Projects() {
     }
 
     return (
-        <div className="flex flex-col gap-4 md:gap-5">
-            {projects.map((p) => (
-                <Project key={p.id} project={p} />
+        <div className="project-list">
+            {projects.map((p, index) => (
+                <Project
+                    key={p.id}
+                    project={p}
+                    isWide={
+                        index === 0 ||
+                        (index === projects.length - 1 && index % 2 === 1)
+                    }
+                />
             ))}
         </div>
     )
