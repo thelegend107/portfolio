@@ -6,7 +6,7 @@ const roles = [
         dates: "May 2024 - Present",
         bullets: [
             "MapItFast iOS (.NET): interface work, crash and background stability, and form/sync reliability for field releases.",
-            "Native Apple development in Swift and SwiftUI with Xcode.",
+            "Native iOS development in Swift and SwiftUI with Xcode.",
             "Self-service admin so clients manage users and permissions, using React, Tailwind CSS, and a\u00A0.NET 8 API.",
             "ASP.NET interfaces with SASS and jQuery; support-ticket workflows automated through a Trello integration.",
             "Database logging library on .NET Standard 2.0 and SQL Server.",
