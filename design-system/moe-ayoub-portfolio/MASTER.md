@@ -36,7 +36,7 @@ Primary CTA: Contact / Email. Secondary: View resume. One label per intent site-
 **Minimalism & Swiss Style** (ui-ux-pro-max match). Brief explicitly retires heavy glass and the wave background.
 
 - Grid-based, high contrast, essential elements only
-- Subtle hover 200-250ms; sharp or soft 1px borders; shadows only when hierarchy needs them
+- Subtle hover 180ms; sharp or soft 1px borders; shadows only when hierarchy needs them
 - No neon glows, no AI-purple mesh gradients, no three equal feature cards
 
 ## Brand-locked color (PRODUCT.md beats search defaults)
@@ -45,35 +45,34 @@ Primary CTA: Contact / Email. Secondary: View resume. One label per intent site-
 |------|-------|-----|
 | Royal | `--color-primary` | `#3E63D6` |
 | Neon | `--color-accent` | `#A100E8` / `#E46BFF` |
-| Light ground | `--color-light` | `#F4F4F2` (soft off-white; not pure `#fff`) |
-| Dark ground | `--color-dark` | `#0A0A0B` (off-black; not pure `#000`) |
-| Muted text light | | zinc-600 family |
-| Muted text dark | | zinc-400 family |
-| Border | | zinc-300 / zinc-700 |
+| Light ground | `--color-ground` | `#F4F5F7` paper mixed 94% with onyx |
+| Dark ground | `--color-ground` | `#0C0C0E` onyx |
+| Royal text, focus, nav rule | `--color-depth` | `#2E4CB0` / `#8EA4FF` |
+| Secondary text | `--color-muted`, `--color-faint` | mixed from onyx, paper, and royal |
+| Border | `--color-hairline`, `--color-control-line` | alpha of onyx / paper |
 
 Royal `#3E63D6` for the CTA. Neon purple for the title and the bloom.
 
 ## Typography
 
-- Keep **Geist Sans** (already in project; design-taste prefers Geist over Inter).
-- Optional mono for stack chips / timestamps: Geist Mono if added; otherwise system mono sparingly for data only.
-- Display: `text-4xl md:text-5xl lg:text-6xl tracking-tight`, max ~6 words per hero line pair.
-- Body: `text-base leading-relaxed max-w-[65ch]`.
+- **Outfit** for display and controls, **DM Sans** for reading. No mono.
+- Sizes come from the `--type-*` tokens in `app/globals.scss`; the ramp is documented in `DESIGN.md`.
+- Body measure stays at or under 62ch.
 
 ## Shape
 
-One radius system: **12px** cards/panels, **9999** pills for chips, **8px** buttons. No mixed random radii.
+One radius system: **20px** surfaces, **8px** controls, chips, and shots, one pill for the theme toggle. No mixed random radii.
 
 ## Motion
 
-- Signature: short stagger on case-study / skill enter (`opacity` + `y`, ~400ms, ease-out).
-- No scroll hijack, no marquee, no perpetual loops.
-- `prefers-reduced-motion: reduce` → final state, no entrance animation.
+- Signature: hero film plus one short letterhead stagger (`opacity` + `y`, 520ms). Sections are visible by default.
+- No scroll hijack, no marquee. The hero film is the only loop and has a pause control.
+- `prefers-reduced-motion: reduce` → short fades only, no film.
 
 ## Stack notes (ui-ux-pro-max · nextjs)
 
 - `next/image` for all images; local `/public/projects/*` preferred over signed Supabase URLs.
-- `next/font` only (Geist already).
+- `next/font` only.
 - `remotePatterns` for remaining remote hosts (new Supabase ref, IFS, worldvectorlogo, etc.).
 
 ## Accessibility floor (ui-ux-pro-max + brief fixes)
