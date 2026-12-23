@@ -37,7 +37,7 @@ Experience section expectation: AgTerra first (full LinkedIn bullets), then Rave
 - Do not invent employers, dates, metrics, or claims beyond LinkedIn (owner-confirmed), the repo, Supabase data, the resume PDF, and facts recorded here.
 - Do not deploy, change Vercel settings, rotate keys, or commit secrets.
 - Site must remain usable when Supabase is unavailable (static fallback content).
-- Resume PDF remains the original file at `public/moe.ayoub_resume.pdf`.
+- Resume PDF is saved from https://resume.thelegend107.com to `public/moe.ayoub_resume.pdf`.
 - Open decisions: optional dedicated headshot beyond Gravatar. MapItFast iOS may appear in public copy (LinkedIn + resume already name it). Other AgTerra work is described in general terms unless the owner says otherwise.
 
 ## Brand Commitments
@@ -81,7 +81,7 @@ Public Experience bullets (LinkedIn base + owner-requested refresh from current 
 
 - Supabase tables in schema `portfolio` (aboutMe, projects, skillSets, skillSetCategories)
 - Personal projects: moviesApp, fakeStore, resumeWebsite (descriptions, links, repos, screenshots)
-- Resume PDF: `/public/moe.ayoub_resume.pdf` (original file)
+- Resume PDF: `/public/moe.ayoub_resume.pdf` (saved from the resume site)
 - Gravatar for profile image via email hash
 
 ### Local AgTerra product evidence (workspace; do not invent metrics)
